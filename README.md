@@ -6,6 +6,10 @@ Named after Freyr, the Norse god of sunshine and harvest. Part of the card famil
 
 ![Preview](preview.png)
 
+### Designs
+
+![Themes](themes.png)
+
 ## Features
 
 - **Sun gauge** – live output power against the inverter's max power, with rays that grow with production and a marker for the active power limit
@@ -17,6 +21,13 @@ Named after Freyr, the Norse god of sunshine and harvest. Part of the card famil
 - **Stick diagnostics** – WiFi signal bars, uptime, Modbus errors, firmware, IP (clickable), free memory, last event / restart
 - **Auto discovery** – finds all OpenInverterGateway entities of the device automatically
 - **Graphical editor** – every option can be set in the UI
+- **6 themes** – Freyr Gold, Aurora, Ember, Frost (light), Midnight (minimal), Home Assistant theme – plus your own accent colours
+- **3 gauge styles** – sun ring, half circle, flat bar
+- **3 chart types** – area, line, bars per hour (Wh)
+- Choose tiles, toggle every section, compact mode, animations and sun rays on/off
+- Smart power source: uses *Output Power*, falls back to grid output when the inverter reports 0 W at low light
+- Durations (runtime, uptime) shown as `5h 12m`
+- Adapts to narrow cards automatically
 - German & English, tap any value for its history (more-info)
 
 ## Installation
@@ -35,6 +46,20 @@ type: custom:freyr-inverter-card
 name: Balkonkraftwerk
 device: 1a2b3c...        # optional – leave empty for auto detection
 max_power: 800           # inverter rated power in W
+power_source: auto       # auto | output_power | grid_power | pv1_power | input_power
+theme: gold              # gold | aurora | ember | frost | midnight | ha
+gauge_style: ring        # ring | half | bar
+chart_type: area         # area | line | bars
+chart_height: 130
+accent_color: [255, 185, 56]     # optional
+accent_color_2: [255, 122, 47]   # optional
+compact: false
+animations: true
+show_rays: true
+show_header: true
+show_gauge: true
+show_tiles: true
+tiles: [today, total, peak, runtime]   # + pv_total, efficiency
 show_flow: true
 show_chart: true
 show_status: true
@@ -51,7 +76,7 @@ Entity keys for overrides: `output_power, input_power, pv1_voltage, pv1_current,
 
 ## 🇩🇪 Deutsch
 
-Goldene Wechselrichter-Karte für Growatt-Wechselrichter mit OpenInverterGateway-Stick – gemacht fürs Balkonkraftwerk. Sonnen-Anzeige mit Leistungsgrenze, Tageswerte, Energiefluss, Tagesverlauf, Status & Fehler, Steuerung (Leistungsgrenze, Stick-Neustart, Zeit-Sync) und Stick-Diagnose. Alle Entitäten werden automatisch erkannt, alles ist im grafischen Editor einstellbar.
+Goldene Wechselrichter-Karte für Growatt-Wechselrichter mit OpenInverterGateway-Stick – gemacht fürs Balkonkraftwerk. 6 Designs (Gold, Nordlicht, Glut, Frost, Midnight, HA-Theme) mit eigenen Akzentfarben, 3 Anzeige-Stile (Sonnenring, Halbkreis, Balken), 3 Diagrammtypen. Sonnen-Anzeige mit Leistungsgrenze, Tageswerte, Energiefluss, Tagesverlauf, Status & Fehler, Steuerung (Leistungsgrenze, Stick-Neustart, Zeit-Sync) und Stick-Diagnose. Alle Entitäten werden automatisch erkannt, alles ist im grafischen Editor einstellbar.
 
 ## ☕ Support
 

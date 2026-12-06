@@ -1,25 +1,35 @@
-## ☀️ Freyr Inverter Card v1.0.0
+## ☀️ Freyr Inverter Card v1.1.0
 
 ### 🇬🇧 English
-First release of the golden inverter card for Growatt inverters with OpenInverterGateway:
-- Sun gauge with live output power, max power and power-limit marker
-- Yield today / total, peak power with time, production time
-- Animated energy flow PV1 → inverter → grid
-- Daily power curve from HA history with peak marker
-- Status, derating, fault codes, online/offline since
-- Controls: power limit slider, restart stick, sync inverter time
-- Stick diagnostics: WiFi, uptime, Modbus errors, firmware, IP, memory
-- Auto discovery of all entities, full graphical editor, German & English
+**New – designs, everything configurable**
+- 6 themes: Freyr Gold, Aurora, Ember, Frost (light), Midnight (minimal), Home Assistant theme
+- Custom accent colours (two colour pickers)
+- 3 gauge styles: sun ring, half circle, flat bar
+- 3 chart types: area, line, energy bars per hour (Wh), adjustable height
+- Choose which tiles to show (incl. PV total and efficiency), toggle header, gauge and every section
+- Compact mode, animations and sun rays switchable
+- Editor grouped into Design / Sections / Data
+
+**Fixes**
+- Runtime and uptime now shown as `22m` / `5h 12m` instead of raw decimal hours
+- Main value showed 0 W while the inverter fed into the grid: new power source option, *auto* falls back to grid output power when Output Power reports 0
+- Daily chart scales to the day's values, so low winter production is visible
+- Narrow cards switch to a 2-column layout automatically
 
 ### 🇩🇪 Deutsch
-Erste Version der goldenen Wechselrichter-Karte für Growatt mit OpenInverterGateway:
-- Sonnen-Anzeige mit Live-Leistung, Maximalleistung und Markierung der Leistungsgrenze
-- Ertrag heute / gesamt, Peak mit Uhrzeit, Laufzeit
-- Animierter Energiefluss PV1 → Wechselrichter → Netz
-- Tagesverlauf aus der HA-Historie mit Peak-Markierung
-- Status, Drosselung, Fehlercodes, online/offline seit
-- Steuerung: Leistungsgrenze, Stick-Neustart, Zeit-Sync
-- Stick-Diagnose: WLAN, Uptime, Modbus-Fehler, Firmware, IP, Speicher
-- Automatische Entitäten-Erkennung, kompletter grafischer Editor, Deutsch & Englisch
+**Neu – Designs, alles konfigurierbar**
+- 6 Designs: Freyr Gold, Nordlicht, Glut, Frost (hell), Midnight (schlicht), Home-Assistant-Theme
+- Eigene Akzentfarben (zwei Farbwähler)
+- 3 Anzeige-Stile: Sonnenring, Halbkreis, flacher Balken
+- 3 Diagrammtypen: Fläche, Linie, Energie-Balken je Stunde (Wh), Höhe einstellbar
+- Kacheln frei wählbar (auch PV gesamt und Wirkungsgrad), Kopfzeile, Anzeige und jeder Bereich abschaltbar
+- Kompaktmodus, Animationen und Sonnenstrahlen schaltbar
+- Editor gegliedert in Design / Bereiche / Daten
+
+**Fehlerbehebungen**
+- Laufzeit und Uptime als `22m` / `5h 12m` statt roher Dezimalstunden
+- Große Anzeige stand auf 0 W, obwohl eingespeist wurde: neue Option Leistungsquelle, *automatisch* nimmt die Netz-Ausgangsleistung, wenn Output Power 0 meldet
+- Tagesdiagramm skaliert auf die Tageswerte, damit auch kleine Winter-Erträge sichtbar sind
+- Schmale Karten wechseln automatisch auf 2 Spalten
 
 ☕ Gefällt dir die Karte? / Like it? → [Buy me a coffee](https://buymeacoffee.com/muhkuh666)
