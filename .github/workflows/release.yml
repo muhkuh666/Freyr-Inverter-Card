@@ -1,0 +1,23 @@
+name: Auto Release
+on:
+  push:
+    branches: [main]
+    paths: [freyr-inverter-card.js, RELEASE_NOTES.md]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: v
+        run: echo "version=$(grep -oP 'FREYR_VERSION = "\K[^"]+' freyr-inverter-card.js)" >> "$GITHUB_OUTPUT"
+      - name: Create release if new
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v${{ steps.v.outputs.version }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG exists"; exit 0; fi
+          gh release create "$TAG" freyr-inverter-card.js --title "Freyr Inverter Card $TAG" --notes-file RELEASE_NOTES.md
