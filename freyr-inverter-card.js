@@ -3,7 +3,7 @@
  * for Growatt inverters running OpenInverterGateway (ShineWiFi-X stick).
  * MIT © muhkuh666 – https://buymeacoffee.com/muhkuh666
  */
-const FREYR_VERSION = "1.1.0";
+const FREYR_VERSION = "1.1.1";
 
 const FREYR_I18N = {
   en: {
@@ -182,7 +182,10 @@ class FreyrInverterCard extends HTMLElement {
       }
       if (hitKey && (!best[hitKey] || hitLen > best[hitKey])) { ents[hitKey] = eid; best[hitKey] = hitLen; }
     }
-    Object.assign(ents, this._config.entities || {});
+    // manual overrides – only if the entity really exists
+    for (const [k, v] of Object.entries(this._config.entities || {})) {
+      if (typeof v === "string" && h.states[v]) ents[k] = v;
+    }
     this._deviceName = devObj ? devObj.name_by_user || devObj.name : null;
     if (Object.keys(ents).length >= 3) this._ents = ents;
   }

@@ -65,9 +65,9 @@ show_chart: true
 show_status: true
 show_control: true
 show_diagnostics: true
-# optional: override single entities
-entities:
-  output_power: sensor.my_output_power
+# optional, only if auto detection picks a wrong entity:
+# entities:
+#   output_power: sensor.ratatoskr_output_power   # replace with YOUR entity id
 ```
 
 Entity keys for overrides: `output_power, input_power, pv1_voltage, pv1_current, pv1_power, grid_voltage, grid_current, grid_power, temp, ipm_temp, today, today_calc, total, pv_total, status, inverter_status, active, online_since, offline_since, derating, derating_mode, fault, fault_code, fault_sub_code, efficiency, efficiency_total, peak_power, peak_time, prod_time, power_limit, restart, sync, active_power_rate, firmware, free_memory, ip, last_event, last_restart, modbus_errors, online, uptime, wifi`
