@@ -3,7 +3,7 @@
  * for Growatt inverters running OpenInverterGateway (ShineWiFi-X stick).
  * MIT © muhkuh666 – https://buymeacoffee.com/muhkuh666
  */
-const FREYR_VERSION = "1.1.1";
+const FREYR_VERSION = "1.2.0";
 
 const FREYR_I18N = {
   en: {
@@ -85,6 +85,31 @@ const FREYR_THEMES = {
     bg: "#15171c", fg: "#e8eaf0", mut: "rgba(232,234,240,.55)",
     a1: "#f5c542", a2: "#e0a92a", hi: "#ffffff", line: "rgba(255,255,255,.08)", tile: "rgba(255,255,255,.035)", sec: "rgba(255,255,255,.025)",
     glow: "transparent", ok: "#8fd88f", warn: "#f5c542", bad: "#ff8f80", border: "rgba(255,255,255,.06)",
+  },
+  inferno: {
+    bg: "radial-gradient(120% 70% at 50% 0%,#3d0a18 0%,#1a040b 48%,#100206 100%)", fg: "#ffe8ee", mut: "rgba(255,210,222,.6)",
+    a1: "#ff2d55", a2: "#ff9f0a", hi: "#ffe0e8", line: "rgba(255,90,120,.14)", tile: "rgba(255,255,255,.045)", sec: "rgba(0,0,0,.2)",
+    glow: "rgba(255,45,85,.26)", ok: "#9be59b", warn: "#ffcf6a", bad: "#ffb0a0", border: "rgba(255,45,85,.2)",
+  },
+  muspel: {
+    bg: "radial-gradient(120% 70% at 50% 0%,#33220a 0%,#170f05 48%,#0b0702 100%)", fg: "#fff4dc", mut: "rgba(255,236,200,.6)",
+    a1: "#ff7a00", a2: "#ffd60a", hi: "#fff2c8", line: "rgba(255,180,60,.14)", tile: "rgba(255,255,255,.045)", sec: "rgba(0,0,0,.2)",
+    glow: "rgba(255,140,0,.28)", ok: "#9be59b", warn: "#ffd60a", bad: "#ff8f80", border: "rgba(255,122,0,.2)",
+  },
+  glacier: {
+    bg: "radial-gradient(120% 70% at 50% 0%,#0c2d47 0%,#06192a 48%,#020a12 100%)", fg: "#e6f6ff", mut: "rgba(200,235,255,.6)",
+    a1: "#4fc3f7", a2: "#0288d1", hi: "#e0f6ff", line: "rgba(80,190,255,.14)", tile: "rgba(255,255,255,.045)", sec: "rgba(0,0,0,.2)",
+    glow: "rgba(79,195,247,.24)", ok: "#9be59b", warn: "#ffcf6a", bad: "#ff8f80", border: "rgba(79,195,247,.2)",
+  },
+  dark: {
+    bg: "#1c2026", fg: "#e6e8eb", mut: "#9aa3ad",
+    a1: "var(--accent-color,#ff9800)", a2: "var(--primary-color,#03a9f4)", hi: "#ffffff", line: "rgba(255,255,255,.12)", tile: "rgba(255,255,255,.045)", sec: "rgba(255,255,255,.03)",
+    glow: "transparent", ok: "#8fd88f", warn: "#ffcf6a", bad: "#ff8f80", border: "rgba(255,255,255,.06)",
+  },
+  light: {
+    bg: "#ffffff", fg: "#1d2229", mut: "#6b7480",
+    a1: "var(--accent-color,#ff9800)", a2: "var(--primary-color,#03a9f4)", hi: "#1d2229", line: "rgba(0,0,0,.1)", tile: "rgba(0,0,0,.035)", sec: "rgba(0,0,0,.025)",
+    glow: "transparent", ok: "#2e9d4f", warn: "#c77700", bad: "#d93b2b", border: "rgba(0,0,0,.08)",
   },
   ha: {
     bg: "var(--ha-card-background,var(--card-background-color,#fff))", fg: "var(--primary-text-color,#212121)", mut: "var(--secondary-text-color,#727272)",
@@ -268,7 +293,7 @@ class FreyrInverterCard extends HTMLElement {
 
   _themeVars() {
     const c = this._config;
-    const th = { ...(FREYR_THEMES[c.theme] || FREYR_THEMES.gold) };
+    const th = { ...(FREYR_THEMES[c.theme === "auto" ? "ha" : c.theme] || FREYR_THEMES.gold) };
     const rgb = (v) => Array.isArray(v) && v.length === 3 ? `rgb(${v.join(",")})` : typeof v === "string" && v ? v : null;
     if (rgb(c.accent_color)) th.a1 = rgb(c.accent_color);
     if (rgb(c.accent_color_2)) th.a2 = rgb(c.accent_color_2);
@@ -755,7 +780,9 @@ class FreyrInverterCardEditor extends HTMLElement {
         { type: "grid", name: "", schema: [
           { name: "theme", selector: { select: { mode: "dropdown", options: [
             opt("gold", "Freyr Gold", "Freyr Gold"), opt("aurora", "Nordlicht", "Aurora"), opt("ember", "Glut", "Ember"),
-            opt("frost", "Frost (hell)", "Frost (light)"), opt("midnight", "Midnight (schlicht)", "Midnight (minimal)"), opt("ha", "Home-Assistant-Theme", "Home Assistant theme"),
+            opt("inferno", "Inferno", "Inferno"), opt("muspel", "Muspelheim", "Muspelheim"),
+            opt("frost", "Frost (hell)", "Frost (light)"), opt("glacier", "Frost (blau)", "Frost (blue)"), opt("midnight", "Midnight (schlicht)", "Midnight (minimal)"),
+            opt("ha", "Automatisch (HA-Theme)", "Automatic (HA theme)"), opt("light", "Hell", "Light"), opt("dark", "Dunkel", "Dark"),
           ] } } },
           { name: "gauge_style", selector: { select: { mode: "dropdown", options: [
             opt("ring", "Sonnenring", "Sun ring"), opt("half", "Halbkreis", "Half circle"), opt("bar", "Balken (flach)", "Bar (flat)"),

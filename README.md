@@ -21,7 +21,7 @@ Named after Freyr, the Norse god of sunshine and harvest. Part of the card famil
 - **Stick diagnostics** – WiFi signal bars, uptime, Modbus errors, firmware, IP (clickable), free memory, last event / restart
 - **Auto discovery** – finds all OpenInverterGateway entities of the device automatically
 - **Graphical editor** – every option can be set in the UI
-- **6 themes** – Freyr Gold, Aurora, Ember, Frost (light), Midnight (minimal), Home Assistant theme – plus your own accent colours
+- **11 themes** – Freyr Gold, Aurora, Ember, Inferno, Muspelheim, Frost (light), Frost (blue), Midnight (minimal), Light, Dark, Home Assistant theme – shared with the whole card family – plus your own accent colours
 - **3 gauge styles** – sun ring, half circle, flat bar
 - **3 chart types** – area, line, bars per hour (Wh)
 - Choose tiles, toggle every section, compact mode, animations and sun rays on/off
@@ -47,7 +47,7 @@ name: Balkonkraftwerk
 device: 1a2b3c...        # optional – leave empty for auto detection
 max_power: 800           # inverter rated power in W
 power_source: auto       # auto | output_power | grid_power | pv1_power | input_power
-theme: gold              # gold | aurora | ember | frost | midnight | ha
+theme: gold              # gold | aurora | ember | inferno | muspel | frost | glacier | midnight | ha | light | dark
 gauge_style: ring        # ring | half | bar
 chart_type: area         # area | line | bars
 chart_height: 130
